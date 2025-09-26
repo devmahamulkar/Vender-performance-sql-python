@@ -1,0 +1,7 @@
+.ipynb_checkpoints/
+__pycache__/
+logs/
+*.db
+inventory.db
+*.db-journal
+data/

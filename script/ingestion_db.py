@@ -1,0 +1,34 @@
+import pandas as pd
+import os
+from sqlalchemy import create_engine
+import logging
+import time
+
+logging.basicConfig(
+    filename = "logs/ingestion_db.log",
+    level = logging.DEBUG,
+    format = "%(asctime)s - % (levelnames)s - %(message)s",
+    filemode="a"
+)
+
+engine =create_engine('sqlite:///inventory.db')
+
+def ingest_db(df, table_name , engine):
+    df.to_sql(table_name , con = engine , if_exists = 'replace' , index= False)
+
+    
+def load_raw_data():
+    start = time.time()
+    for file in os.listdir('C:/Users/ASUS/Desktop/exbasic/pythonDAnumpypandas all/data/data'):
+        if '.csv' in file:
+            df = pd.read_csv('C:/Users/ASUS/Desktop/exbasic/pythonDAnumpypandas all/data/data/'+file)
+            logging.info(f'ingesting {file} in db')
+            ingest_db(df, file[:-4], engine)
+            # print(df.shape)
+    end = time.time()
+    total_time = (end - start)/60
+    logging.info('------------------------INgesting Complete')
+    logging.info(f'\n Total Time Taken :{total_time} minutes')
+
+if __name__ =='__main__':
+    load_raw_data()
